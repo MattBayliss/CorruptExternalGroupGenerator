@@ -54,16 +54,13 @@ if (connection?.Id == null)
 int max_attempts = 1000;
 int attempt = 0;
 
-// just any valid ExternalGroupId will do
-var groupPrefix = Path.GetFileNameWithoutExtension(Path.GetRandomFileName());
-
 ExternalGroup? corruptGroup = null;
 string? lastException = null;
 
 while (corruptGroup is null && attempt < max_attempts)
 {
     attempt++;
-    var groupId = $"{groupPrefix}{attempt:D4}";
+    var groupId = Guid.NewGuid().ToString("N");
     Console.Clear();
     Console.WriteLine("=======================================");
     Console.WriteLine("Trying to generate a 'corrupt' group...");
